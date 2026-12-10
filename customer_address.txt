@@ -1,0 +1,8 @@
+Table customer_address {
+  address_id integer [primary key]
+  customer_id integer 
+  street  varchar
+  city varchar
+  postcode varchar
+  country varchar
+}
