@@ -1,0 +1,11 @@
+IF NOT EXISTS (
+	SELECT * FROM sys.objects
+	WHERE object_id = OBJECT_ID('[dbo].[categories]')
+	AND [TYPE] = 'U' --UserTable
+	)
+BEGIN
+CREATE TABLE [dbo].[categories] (
+  category_id int PRIMARY KEY,
+  category_name nvarchar(150) NOT NULL
+);
+END 

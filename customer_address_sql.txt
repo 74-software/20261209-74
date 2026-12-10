@@ -1,0 +1,16 @@
+IF NOT EXISTS (
+	SELECT * FROM sys.objects
+	WHERE object_id = OBJECT_ID('[dbo].[customer_address]')
+	AND [TYPE] = 'U' --UserTable
+	)
+BEGIN
+CREATE TABLE [dbo].[customer_address] (
+  address_id int PRIMARY KEY,
+  customer_id int, 
+  street  nvarchar(50) NOT NULL,
+  city nvarchar(50) NOT NULL,
+  postcode nvarchar(50) NOT NULL,
+  country nvarchar(50),
+  FOREIGN KEY (customer_id) REFERENCES Customer(customer_id)
+);
+END

@@ -1,0 +1,15 @@
+IF NOT EXISTS (
+	SELECT * FROM sys.objects
+	WHERE object_id = OBJECT_ID('[dbo].[order_items]')
+	AND [TYPE] = 'U' --UserTable
+	)
+BEGIN
+CREATE TABLE [dbo].[order_items] (
+  order_id int NOT NULL,
+  product_id int NOT NULL, 
+  quantity decimal(9,2),
+  unit_price decimal(9,2)
+  FOREIGN KEY (order_id) REFERENCES orders(order_id),
+  FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+END

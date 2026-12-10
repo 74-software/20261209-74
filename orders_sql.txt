@@ -1,0 +1,14 @@
+IF NOT EXISTS (
+	SELECT * FROM sys.objects
+	WHERE object_id = OBJECT_ID('[dbo].[orders]')
+	AND [TYPE] = 'U' --UserTable
+	)
+BEGIN
+CREATE TABLE [dbo].[orders] (
+  order_id int PRIMARY KEY,
+  customer_id int, 
+  order_date datetime NOT NULL,
+  total_amount decimal(9,2) NOT NULL
+  FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
+);
+END

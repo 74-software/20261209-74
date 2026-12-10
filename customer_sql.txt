@@ -1,0 +1,14 @@
+IF NOT EXISTS (
+	SELECT * FROM sys.objects
+	WHERE object_id = OBJECT_ID('[dbo].[customer]')
+	AND [TYPE] = 'U' --UserTable
+	)
+BEGIN
+CREATE TABLE [dbo].[customer] (
+  customer_id int PRIMARY KEY,
+  first_name nvarchar(50) NOT NULL,
+  last_name nvarchar(100) NOT NULL,
+  email nvarchar(100) NOT NULL,
+  phone_no nvarchar(30) NOT NULL
+);
+END 
