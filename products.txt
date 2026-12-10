@@ -1,0 +1,8 @@
+Table products {
+  product_id integer [primary key]
+  product_name varchar
+  product_desc varchar
+  product_price decimal
+  status varchar
+  category_id integer
+}
