@@ -1,0 +1,6 @@
+Table order_items {
+  order_id integer [primary key]
+  product_id integer
+  quantity decimal
+  unit_price decimal
+}
