@@ -1,0 +1,4 @@
+Table categories {
+  category_id integer [primary key]
+  category_name varchar
+}
