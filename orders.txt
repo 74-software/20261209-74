@@ -1,0 +1,6 @@
+Table orders {
+  order_id integer [primary key]
+  customer_id integer
+  order_date datetime
+  total_amount decimal
+} 
